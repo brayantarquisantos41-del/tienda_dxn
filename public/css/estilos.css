@@ -1,0 +1,18 @@
+body {
+    background-color: #e8f5e9;
+    font-family: Arial, sans-serif;
+}
+.navbar-brand {
+    font-weight: bold;
+}
+.card {
+    border: 1px solid blue;
+    border-radius: 8px;
+}
+.card-title {
+    color:rgb(140, 192, 237);
+}
+.precio {
+    font-weight: bold;
+    color:rgb(167, 123, 70);
+}
