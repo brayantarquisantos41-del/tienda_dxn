@@ -1,0 +1,50 @@
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+type Categoria {
+  id: ID!
+  nombre: String!
+  productos: [Producto!]! @hasMany
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Producto {
+  id: ID!
+  nombre: String!
+  descripcion: String
+  precio: Float!
+  imagen: String
+  categoria: Categoria! @belongsTo
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Query {
+  categorias: [Categoria!]! @all
+  categoria(id: ID! @eq): Categoria @find
+  productos: [Producto!]! @all
+  producto(id: ID! @eq): Producto @find
+}
+
+type Mutation {
+  crearCategoria(nombre: String!): Categoria! @create
+  actualizarCategoria(id: ID!, nombre: String!): Categoria @update
+  eliminarCategoria(id: ID!): Categoria @delete
+
+  crearProducto(
+    nombre: String!
+    descripcion: String
+    precio: Float!
+    categoria_id: ID!
+    imagen: String
+  ): Producto! @create
+  actualizarProducto(
+    id: ID!
+    nombre: String
+    descripcion: String
+    precio: Float
+    categoria_id: ID
+    imagen: String
+  ): Producto @update
+  eliminarProducto(id: ID!): Producto @delete
+}
