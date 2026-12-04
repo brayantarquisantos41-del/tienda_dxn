@@ -11,11 +11,19 @@
     <nav class="navbar navbar-dark bg-success mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('catalogo') }}">Tienda DXN</a>
-            <div>
-                <a href="{{ route('catalogo') }}" class="btn btn-outline-light btn-sm me-2">Catálogo</a>
-                <a href="{{ route('productos.index') }}" class="btn btn-outline-light btn-sm">Administrar</a>
-                <a href="{{ route('categorias.index') }}" class="btn btn-outline-light btn-sm me-2">Categorías</a>
-            </div>
+         <div class="d-flex align-items-center">
+    <a href="{{ route('catalogo') }}" class="btn btn-outline-light btn-sm me-2">Catálogo</a>
+    @auth
+        <a href="{{ route('categorias.index') }}" class="btn btn-outline-light btn-sm me-2">Categorías</a>
+        <a href="{{ route('productos.index') }}" class="btn btn-outline-light btn-sm me-2">Administrar</a>
+        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-light btn-sm">Salir</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}" class="btn btn-light btn-sm">Iniciar sesión</a>
+    @endauth
+</div>
         </div>
     </nav>
 
