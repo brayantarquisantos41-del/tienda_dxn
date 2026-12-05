@@ -1,18 +1,52 @@
-body {
-    background-color: #e8f5e9;
-    font-family: Arial, sans-serif;
+:root {
+    --verde: #1b5e20;
+    --verde-suave: #e8f5e9;
+    --rojo: #c62828;
 }
+
+body {
+    background-color: var(--verde-suave);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+nav.navbar.bg-success {
+    background-color: var(--verde) !important;
+}
+
 .navbar-brand {
     font-weight: bold;
+    letter-spacing: 0.5px;
 }
+
+h2 {
+    color: var(--verde);
+    font-weight: 700;
+}
+
 .card {
-    border: 1px solid blue;
-    border-radius: 8px;
+    border: 1px solid #c8e6c9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
 .card-title {
-    color:rgb(140, 192, 237);
+    color: var(--verde);
+    font-weight: 600;
 }
+
 .precio {
     font-weight: bold;
-    color:rgb(167, 123, 70);
+    font-size: 1.15rem;
+    color: var(--rojo);
+}
+
+footer {
+    border-top: 1px solid #c8e6c9;
 }
