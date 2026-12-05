@@ -7,9 +7,14 @@
 
     <div class="row">
         @forelse($productos as $producto)
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body">
+    <div class="col-md-4 mb-4">
+    <div class="card h-100">
+        @if($producto->imagen)
+            <img src="{{ Str::startsWith($producto->imagen, 'http') ? $producto->imagen : asset($producto->imagen) }}"
+                 class="card-img-top" alt="{{ $producto->nombre }}"
+                 style="height: 220px; object-fit: cover;">
+        @endif
+        <div class="card-body">
                         <h5 class="card-title">{{ $producto->nombre }}</h5>
                         <p class="text-muted">{{ $producto->categoria->nombre ?? 'Sin categoría' }}</p>
                         <p>{{ $producto->descripcion }}</p>
